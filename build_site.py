@@ -99,6 +99,56 @@ for n, uz, ar, acc, soft, tracks in L:
     body += nav(n, "../") + FOOT
     open(f"{n}/index.html", "w", encoding="utf-8").write(body)
 
+# ---------- har audio uchun alohida sahifa: /N/<slug>/ (kitobdagi har QR shu yerga) ----------
+def slug(f):
+    k = f.split("_", 1)[1]
+    return {"dialog": "suhbat", "dialog1": "suhbat1", "dialog2": "suhbat2", "sonlar_1-10": "sonlar"}.get(k, k)
+
+ONE_CSS = """
+.one{background:#fff;border:1px solid #E6E1D8;border-radius:22px;padding:26px 18px 22px;text-align:center}
+.one .ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:30px;line-height:1.8;direction:rtl;color:var(--a)}
+.one p{font-size:15px;color:#666;margin:4px 0 18px}
+.pp{width:132px;height:132px;border-radius:50%;border:0;background:var(--a);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
+.pp svg{width:54px;height:54px;fill:#fff}
+.bar{margin:22px 4px 4px}
+.bar input{width:100%;accent-color:var(--a);height:28px}
+.tm{display:flex;justify-content:space-between;font-size:13px;color:#777;font-variant-numeric:tabular-nums}
+.sp{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.sp button{border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;background:var(--s);color:var(--a);cursor:pointer}
+.sp button.on{background:var(--a);color:#fff}
+.back{display:block;text-align:center;margin-top:18px;font-weight:700;font-size:14px;color:var(--a);text-decoration:none}
+"""
+PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'
+PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'
+JS = """<script>
+const a=document.getElementById('a'),b=document.getElementById('pp'),r=document.getElementById('r'),c=document.getElementById('c'),d=document.getElementById('d');
+const f=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+b.onclick=()=>a.paused?a.play():a.pause();
+a.onplay=()=>b.innerHTML=PAUSE;a.onpause=a.onended=()=>b.innerHTML=PLAY;
+a.onloadedmetadata=()=>{r.max=a.duration;d.textContent=f(a.duration)};
+a.ontimeupdate=()=>{r.value=a.currentTime;c.textContent=f(a.currentTime)};
+r.oninput=()=>a.currentTime=r.value;if(a.readyState>0)a.onloadedmetadata();
+document.querySelectorAll('.sp button').forEach(x=>x.onclick=()=>{a.playbackRate=+x.dataset.r;document.querySelectorAll('.sp button').forEach(y=>y.classList.toggle('on',y===x))});
+</script>"""
+
+for n, uz, ar, acc, soft, tracks in L:
+    for f, label, art, desc in tracks:
+        sl = slug(f)
+        os.makedirs(f"{n}/{sl}", exist_ok=True)
+        body = head(f"{n}-dars · {label} — audio", acc, soft, "../../").replace("</style>", ONE_CSS + "</style>")
+        body += (f'<div class="hero"><small>{n}-dars · {html.escape(uz)}</small><h1>{html.escape(label.split(". ",1)[-1])}</h1></div>'
+                 f'<div class="one">' + (f'<div class="ar">{art}</div>' if art else '') +
+                 f'<p>{html.escape(desc)}</p>'
+                 f'<button class="pp" id="pp" aria-label="Tinglash">{PLAY}</button>'
+                 f'<div class="bar"><input id="r" type="range" min="0" max="1" step="0.1" value="0">'
+                 f'<div class="tm"><span id="c">0:00</span><span id="d">0:00</span></div></div>'
+                 f'<div class="sp"><button data-r="0.75">0.75×</button><button data-r="1" class="on">1×</button><button data-r="1.25">1.25×</button></div>'
+                 f'<audio id="a" preload="metadata" src="../../audio/{f}.mp3"></audio></div>'
+                 f'<a class="back" href="../">← {n}-darsning barcha audiolari</a>')
+        body += JS.replace("PLAY;", repr(PLAY) + ";").replace("PAUSE;", repr(PAUSE) + ";") + FOOT
+        open(f"{n}/{sl}/index.html", "w", encoding="utf-8").write(body)
+        print(f"{BASE}/{n}/{sl}/")
+
 idx = head("Tanvir · Arab tili A0 — audio", "#1F6B4F", "#E7F0EB", "")
 idx += '<div class="hero"><small>Kitob audiolari</small><h1>Tanvir · Arab tili A0</h1></div>'
 idx += '<p class="hint">Darsni tanlang. Kitobdagi har dars boshidagi QR kod ham toʻgʻri shu sahifaga olib keladi.</p><div class="grid">'

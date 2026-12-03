@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6-dars · 1. Lugʻat — audio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet"><link rel="icon" href="../../logo_mark.png"><style>:root{--a:#5F6B2B;--s:#EEF1E1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FAF8F4;color:#1E1E1E;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+header img{height:30px;width:auto}
+.tag{font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--a);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.hero{background:var(--a);color:#fff;border-radius:18px;padding:18px 18px 16px;margin-bottom:16px}
+.hero small{display:block;font-size:13px;opacity:.85;margin-bottom:4px}
+.hero h1{font-size:22px;line-height:1.25}
+.hero .ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:26px;line-height:1.9;direction:rtl;text-align:right;margin-top:2px}
+.hint{font-size:14px;line-height:1.45;color:#555;margin:0 2px 14px}
+.trk{background:#fff;border:1px solid #E6E1D8;border-radius:14px;padding:12px 14px 12px;margin-bottom:12px}
+.trk .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.trk b{font-size:15px;color:var(--a)}
+.trk .ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:21px;line-height:1.9;direction:rtl}
+.trk p{font-size:13.5px;color:#666;margin:2px 0 8px}
+audio{width:100%;height:40px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.nav a{flex:1 0 28%;text-align:center;text-decoration:none;font-weight:700;font-size:14px;color:var(--a);background:var(--s);border-radius:10px;padding:10px 4px}
+.nav a.on{background:var(--a);color:#fff}
+footer{margin-top:22px;font-size:12px;color:#888;text-align:center;line-height:1.5}
+footer a{color:#888}
+.grid a{display:block;text-decoration:none;color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.grid a small{display:block;font-size:12.5px;opacity:.85}
+.grid a span{font-size:18px;font-weight:700}
+
+.one{background:#fff;border:1px solid #E6E1D8;border-radius:22px;padding:26px 18px 22px;text-align:center}
+.one .ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:30px;line-height:1.8;direction:rtl;color:var(--a)}
+.one p{font-size:15px;color:#666;margin:4px 0 18px}
+.pp{width:132px;height:132px;border-radius:50%;border:0;background:var(--a);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
+.pp svg{width:54px;height:54px;fill:#fff}
+.bar{margin:22px 4px 4px}
+.bar input{width:100%;accent-color:var(--a);height:28px}
+.tm{display:flex;justify-content:space-between;font-size:13px;color:#777;font-variant-numeric:tabular-nums}
+.sp{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.sp button{border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;background:var(--s);color:var(--a);cursor:pointer}
+.sp button.on{background:var(--a);color:#fff}
+.back{display:block;text-align:center;margin-top:18px;font-weight:700;font-size:14px;color:var(--a);text-decoration:none}
+</style></head><body><div class="wrap"><header><img src="../../logo_dark.png" alt="Bayyina"><span class="tag">Tanvir · Arab tili · A0</span></header><div class="hero"><small>6-dars · Doʻstlarim</small><h1>Lugʻat</h1></div><div class="one"><p>Soʻzlarni eshiting va har biridan keyin takrorlang.</p><button class="pp" id="pp" aria-label="Tinglash"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="bar"><input id="r" type="range" min="0" max="1" step="0.1" value="0"><div class="tm"><span id="c">0:00</span><span id="d">0:00</span></div></div><div class="sp"><button data-r="0.75">0.75×</button><button data-r="1" class="on">1×</button><button data-r="1.25">1.25×</button></div><audio id="a" preload="metadata" src="../../audio/L6_lugat.mp3"></audio></div><a class="back" href="../">← 6-darsning barcha audiolari</a><script>
+const a=document.getElementById('a'),b=document.getElementById('pp'),r=document.getElementById('r'),c=document.getElementById('c'),d=document.getElementById('d');
+const f=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+b.onclick=()=>a.paused?a.play():a.pause();
+a.onplay=()=>b.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';a.onpause=a.onended=()=>b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';
+a.onloadedmetadata=()=>{r.max=a.duration;d.textContent=f(a.duration)};
+a.ontimeupdate=()=>{r.value=a.currentTime;c.textContent=f(a.currentTime)};
+r.oninput=()=>a.currentTime=r.value;if(a.readyState>0)a.onloadedmetadata();
+document.querySelectorAll('.sp button').forEach(x=>x.onclick=()=>{a.playbackRate=+x.dataset.r;document.querySelectorAll('.sp button').forEach(y=>y.classList.toggle('on',y===x))});
+</script><footer>© Bayyina onlayn arab tili akademiyasi, 2026<br>Audio faqat kitob egalari uchun. Ruxsatsiz tarqatish joiz emas.<br><a href="https://t.me/bayyina_arabtili">t.me/bayyina_arabtili</a></footer></div></body></html>
